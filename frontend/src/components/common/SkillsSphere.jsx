@@ -7,12 +7,13 @@ const SkillsSphere = () => {
   
   // Extract skill names from all categories
   const skillNames = [
+    ...skills.design.map((s) => s.name),
+    ...skills.aiTools.slice(0, 2).map((s) => s.name),
     ...skills.languages.map((s) => s.name),
     ...skills.frameworks.map((s) => s.name),
     ...skills.databases.map((s) => s.name),
-    ...skills.tools.slice(0, 4).map((s) => s.name), // pick top tools
-    ...skills.concepts.slice(0, 3).map((s) => s.name),
-    ...skills.design.slice(0, 3).map((s) => s.name),
+    ...skills.tools.slice(0, 3).map((s) => s.name),
+    ...skills.concepts.slice(0, 2).map((s) => s.name),
   ];
 
   const radius = 180; // Sphere radius
