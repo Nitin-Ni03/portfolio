@@ -67,7 +67,7 @@ const Contact = () => {
                 Let's start a project together
               </h4>
               <p className="text-sm text-slate-400 font-light leading-relaxed mb-6">
-                Feel free to reach out if you're looking for a developer, have a question, or just want to connect. I'll get back to you as soon as possible!
+                Feel free to reach out if you're looking for a designer or developer, have a creative or technical project in mind, or just want to connect. I'll get back to you as soon as possible!
               </p>
             </div>
 
