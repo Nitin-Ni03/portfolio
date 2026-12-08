@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { Briefcase, GraduationCap, Award, Calendar, MapPin, CheckCircle2 } from "lucide-react";
-import { education, certifications, experience, personalInfo } from "../data/Data";
-import ThreeDCard from "../common/ThreeDCard";
+import { education, certifications, experience } from "../data/Data";
 
 const About = () => {
   const containerVariants = {
@@ -53,10 +52,10 @@ const About = () => {
                 <span>Who I Am</span>
               </h4>
               <p className="text-slate-400 font-light leading-relaxed mb-4">
-                Hi, I'm Nitin. I specialize in backend systems using <strong className="text-orange-400 font-medium">Java, Spring Boot, and Spring Security</strong>, combined with modern, responsive frontends built on <strong className="text-violet-400 font-medium">React.js</strong>.
+                Hi, I'm Nitin — a <strong className="text-orange-400 font-medium">Designer & Full Stack Developer</strong>. On the engineering side, I build secure backend systems with <strong className="text-violet-400 font-medium">Java, Spring Boot, and Spring Security</strong> paired with interactive frontends in <strong className="text-violet-400 font-medium">React.js</strong>.
               </p>
               <p className="text-slate-400 font-light leading-relaxed">
-                My objective is to merge core architectural integrity on the server side with immersive, responsive, and animated customer experiences on the client side. I focus on security (JWT), clean REST APIs, and writing clean, scalable code.
+                On the creative side, I craft visual graphics, brand assets, and motion edits using <strong className="text-orange-400 font-medium">Affinity, Canva, and DaVinci Resolve</strong>, and supercharge my design-to-code workflow with AI tools like <strong className="text-sky-400 font-medium">Claude and ChatGPT</strong>.
               </p>
             </motion.div>
 
