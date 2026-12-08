@@ -1,19 +1,25 @@
 export const personalInfo = {
   name: "Nitin Shelke",
-  title: "Frontend & React Developer",
+  title: "Designer & Full Stack Developer",
   phone: "+91 7666592336",
   email: "nitinshelke2005@gmail.com",
   github: "https://github.com/Nitin-Ni03",
   linkedin: "https://www.linkedin.com/in/nitinshelke", // standard format
-  summary: "Aspiring Frontend Developer skilled in React.js, JavaScript, modern CSS layouts, and interactive UI/UX animations. Experienced in building high-performance responsive web applications, REST API integrations, and translating complex design mockups into pixel-perfect interactive frontends."
+  summary: "Multidisciplinary Designer & Developer blending visual creativity with full-stack engineering. Experienced in Affinity, Canva, and DaVinci Resolve for graphic design and video editing, React.js and Java/Spring Boot for web development, and AI-accelerated workflows powered by Claude and ChatGPT."
 };
 
 export const skills = {
   design: [
-    { name: "Responsive Design", level: 96 },
-    { name: "Flexbox & CSS Grid", level: 95 },
-    { name: "DOM Manipulation", level: 92 },
-    { name: "UI/UX Animations", level: 90 }
+    { name: "Affinity (Designer & Photo)", level: 92 },
+    { name: "Canva", level: 95 },
+    { name: "DaVinci Resolve", level: 88 },
+    { name: "Responsive UI/UX Design", level: 94 }
+  ],
+  aiTools: [
+    { name: "Claude", level: 94 },
+    { name: "ChatGPT", level: 94 },
+    { name: "AI-Assisted Prototyping", level: 90 },
+    { name: "Prompt Engineering", level: 90 }
   ],
   frameworks: [
     { name: "React.js", level: 92 },
@@ -23,9 +29,9 @@ export const skills = {
   ],
   languages: [
     { name: "JavaScript (ES6+)", level: 92 },
-    { name: "HTML5", level: 95 },
-    { name: "CSS3 / Sass", level: 92 },
-    { name: "Java", level: 80 }
+    { name: "HTML5 & CSS3", level: 95 },
+    { name: "Java", level: 80 },
+    { name: "SQL", level: 78 }
   ],
   databases: [
     { name: "MySQL", level: 75 },
@@ -35,13 +41,13 @@ export const skills = {
     { name: "Git & GitHub", level: 88 },
     { name: "VS Code & Postman", level: 90 },
     { name: "IntelliJ IDEA", level: 80 },
-    { name: "Webpack & Vite", level: 85 }
+    { name: "Vite & Tailwind CSS", level: 88 }
   ],
   concepts: [
     { name: "API Integration", level: 90 },
     { name: "RESTful Services", level: 85 },
     { name: "JWT Authentication", level: 80 },
-    { name: "Object-Oriented Programming", level: 82 }
+    { name: "Visual Storytelling", level: 88 }
   ]
 };
 
