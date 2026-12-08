@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Code2, Database, Terminal, Cpu } from "lucide-react";
+import { ExternalLink, Code2, Database, Terminal, Cpu, Palette, Sparkles } from "lucide-react";
 import { Github } from "../common/BrandIcons";
 import { projects, skills } from "../data/Data";
 import ThreeDCard from "../common/ThreeDCard";
@@ -23,18 +23,27 @@ const Project = () => {
     },
   };
 
-  // Map icons to categories
-  const getCategoryIcon = (category) => {
-    switch (category) {
-      case "languages":
-        return <Code2 className="w-5 h-5 text-orange-400" />;
-      case "frameworks":
-        return <Cpu className="w-5 h-5 text-violet-400" />;
-      case "databases":
-        return <Database className="w-5 h-5 text-sky-400" />;
-      default:
-        return <Terminal className="w-5 h-5 text-slate-400" />;
-    }
+  const skillCategoryMeta = {
+    design: {
+      label: "Design & Video",
+      icon: <Palette className="w-5 h-5 text-orange-400" />,
+      barClass: "bg-gradient-to-r from-orange-500 to-amber-400",
+    },
+    aiTools: {
+      label: "AI Tools",
+      icon: <Sparkles className="w-5 h-5 text-sky-400" />,
+      barClass: "bg-gradient-to-r from-sky-500 to-cyan-400",
+    },
+    frameworks: {
+      label: "Frameworks",
+      icon: <Cpu className="w-5 h-5 text-violet-400" />,
+      barClass: "bg-gradient-to-r from-violet-500 to-purple-400",
+    },
+    languages: {
+      label: "Languages",
+      icon: <Code2 className="w-5 h-5 text-amber-400" />,
+      barClass: "bg-gradient-to-r from-amber-500 to-orange-400",
+    },
   };
 
   return (
@@ -134,7 +143,7 @@ const Project = () => {
             Competencies
           </h2>
           <h3 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-heading">
-            Technical Skills
+            Design, AI &amp; Technical Skills
           </h3>
           <div className="w-16 h-1.5 bg-gradient-to-r from-violet-500 to-orange-500 rounded-full mt-4" />
         </div>
@@ -147,46 +156,63 @@ const Project = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-6 space-y-8"
+            className="lg:col-span-7 space-y-6"
           >
-            {Object.keys(skills)
-              .slice(0, 3) // Focus on core 3 categories: languages, frameworks, databases
-              .map((category) => (
-                <div key={category} className="glass-panel p-6 rounded-2xl border border-slate-800/80">
-                  <div className="flex items-center space-x-2.5 mb-6 pb-3 border-b border-slate-850">
-                    {getCategoryIcon(category)}
-                    <h4 className="text-md font-bold text-white font-heading capitalize">
-                      {category}
-                    </h4>
-                  </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {["design", "aiTools", "frameworks", "languages"].map((category) => {
+                const meta = skillCategoryMeta[category];
+                return (
+                  <div key={category} className="glass-panel p-5 rounded-2xl border border-slate-800/80">
+                    <div className="flex items-center space-x-2.5 mb-4 pb-3 border-b border-slate-800/80">
+                      {meta.icon}
+                      <h4 className="text-sm font-bold text-white font-heading">
+                        {meta.label}
+                      </h4>
+                    </div>
 
-                  <div className="space-y-4">
-                    {skills[category].map((skill, sidx) => (
-                      <div key={sidx} className="space-y-1">
-                        <div className="flex justify-between text-xs font-bold">
-                          <span className="text-slate-300">{skill.name}</span>
-                          <span className="text-slate-500">{skill.level}%</span>
+                    <div className="space-y-3.5">
+                      {skills[category].map((skill, sidx) => (
+                        <div key={sidx} className="space-y-1">
+                          <div className="flex justify-between text-xs font-semibold">
+                            <span className="text-slate-300">{skill.name}</span>
+                            <span className="text-slate-500">{skill.level}%</span>
+                          </div>
+                          <div className="h-2 bg-slate-950 border border-slate-900 rounded-full overflow-hidden p-0.5">
+                            <motion.div
+                              initial={{ width: 0 }}
+                              whileInView={{ width: `${skill.level}%` }}
+                              viewport={{ once: true }}
+                              transition={{ duration: 1, ease: "easeOut" }}
+                              className={`h-full rounded-full ${meta.barClass}`}
+                            />
+                          </div>
                         </div>
-                        <div className="h-2 bg-slate-950 border border-slate-900 rounded-full overflow-hidden p-0.5">
-                          <motion.div
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${skill.level}%` }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 1, ease: "easeOut" }}
-                            className={`h-full rounded-full ${
-                              category === "languages"
-                                ? "bg-orange-500"
-                                : category === "frameworks"
-                                ? "bg-violet-500"
-                                : "bg-sky-500"
-                            }`}
-                          />
-                        </div>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
+            </div>
+
+            {/* Databases & Dev Tools Strip */}
+            <div className="glass-panel p-5 rounded-2xl border border-slate-800/80">
+              <div className="flex items-center space-x-2.5 mb-3">
+                <Database className="w-4 h-4 text-emerald-400" />
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300 font-heading">
+                  Databases &amp; Dev Ecosystem
+                </h4>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {[...skills.databases, ...skills.tools].map((item, idx) => (
+                  <span
+                    key={idx}
+                    className="text-xs font-medium px-3 py-1.5 rounded-full bg-slate-950/70 border border-slate-800 text-slate-300"
+                  >
+                    {item.name}
+                  </span>
+                ))}
+              </div>
+            </div>
           </motion.div>
 
           {/* Right Side: Interactive 3D Tags Sphere */}
@@ -195,7 +221,7 @@ const Project = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 60, damping: 15 }}
-            className="lg:col-span-6 flex justify-center w-full"
+            className="lg:col-span-5 flex justify-center w-full"
           >
             <div className="text-center space-y-4">
               <SkillsSphere />
