@@ -1,50 +1,50 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { Mail, Phone, ArrowDown, ChevronRight } from "lucide-react";
+import { Mail, Phone, ArrowDown, ChevronRight, Palette, Code2, Sparkles } from "lucide-react";
 import { Github, Linkedin } from "../common/BrandIcons";
 import ThreeDCard from "../common/ThreeDCard";
 import { personalInfo } from "../data/Data";
+import splitCharacterImg from "../../assets/split-character.jpg";
+
+const ROLES = [
+  "Visual & UI Designer",
+  "Full Stack Developer",
+  "Video & Motion Editor",
+  "AI-Powered Creator",
+];
 
 const Hero = () => {
   const [roleText, setRoleText] = useState("");
-  const roles = [
-    "Frontend Developer",
-    "Java Developer",
-    "Full Stack Enthusiast",
-    "Responsive Web Designer"
-  ];
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [typingSpeed, setTypingSpeed] = useState(100);
+  const [activeHalf, setActiveHalf] = useState("both"); // "both" | "design" | "dev"
 
   useEffect(() => {
-    let timer;
-    const currentFullText = roles[currentRoleIndex];
+    const currentFullText = ROLES[currentRoleIndex];
 
-    if (isDeleting) {
-      // Deleting characters
-      timer = setTimeout(() => {
-        setRoleText(currentFullText.substring(0, roleText.length - 1));
-        setTypingSpeed(40); // Faster delete
-      }, typingSpeed);
-    } else {
-      // Adding characters
-      timer = setTimeout(() => {
-        setRoleText(currentFullText.substring(0, roleText.length + 1));
-        setTypingSpeed(100); // Normal typing speed
-      }, typingSpeed);
-    }
-
-    // Handle complete typing
     if (!isDeleting && roleText === currentFullText) {
-      timer = setTimeout(() => setIsDeleting(true), 1500); // Wait before delete
-    } else if (isDeleting && roleText === "") {
-      setIsDeleting(false);
-      setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
-      setTypingSpeed(150); // Delay before typing next
+      const pauseTimer = setTimeout(() => setIsDeleting(true), 1500);
+      return () => clearTimeout(pauseTimer);
     }
 
-    return () => clearTimeout(timer);
+    if (isDeleting && roleText === "") {
+      const nextTimer = setTimeout(() => {
+        setIsDeleting(false);
+        setCurrentRoleIndex((prev) => (prev + 1) % ROLES.length);
+      }, 150);
+      return () => clearTimeout(nextTimer);
+    }
+
+    const delay = isDeleting ? 40 : 100;
+    const stepTimer = setTimeout(() => {
+      setRoleText((prev) =>
+        isDeleting
+          ? currentFullText.substring(0, prev.length - 1)
+          : currentFullText.substring(0, prev.length + 1)
+      );
+    }, delay);
+
+    return () => clearTimeout(stepTimer);
   }, [roleText, isDeleting, currentRoleIndex]);
 
   const handleScrollToProjects = () => {
@@ -84,8 +84,8 @@ const Hero = () => {
       className="min-h-screen relative flex items-center justify-center pt-24 pb-16 overflow-hidden"
     >
       {/* Background glow filters */}
-      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-glow-purple blur-3xl pulse-glow -z-10" />
-      <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[450px] h-[450px] rounded-full bg-glow-orange blur-3xl pulse-glow -z-10" style={{ animationDelay: "2s" }} />
+      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-glow-orange blur-3xl pulse-glow -z-10" />
+      <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[450px] h-[450px] rounded-full bg-glow-purple blur-3xl pulse-glow -z-10" style={{ animationDelay: "2s" }} />
 
       <div className="max-w-7xl mx-auto px-6 md:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Text Area */}
@@ -93,14 +93,16 @@ const Hero = () => {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="lg:col-span-7 flex flex-col justify-center text-left"
+          className="lg:col-span-6 flex flex-col justify-center text-left"
         >
-          <motion.div variants={itemVariants} className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-slate-900/60 border border-slate-800 backdrop-blur-sm w-fit mb-6">
+          <motion.div variants={itemVariants} className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-900/60 border border-slate-800 backdrop-blur-sm w-fit mb-6">
             <span className="flex h-2 w-2 relative">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
             </span>
-            <span className="text-xs font-semibold text-slate-300 tracking-wide uppercase">Open to Opportunities</span>
+            <span className="text-xs font-semibold text-slate-300 tracking-wide uppercase">
+              Design &bull; Development &bull; AI Workflow
+            </span>
           </motion.div>
 
           <motion.h1
@@ -122,10 +124,26 @@ const Hero = () => {
 
           <motion.p
             variants={itemVariants}
-            className="text-base sm:text-lg text-slate-400 max-w-2xl mb-8 leading-relaxed font-light"
+            className="text-base sm:text-lg text-slate-400 max-w-2xl mb-6 leading-relaxed font-light"
           >
             {personalInfo.summary}
           </motion.p>
+
+          {/* Creative + Dev + AI Stack Pills */}
+          <motion.div variants={itemVariants} className="flex flex-wrap gap-2 mb-8">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-orange-500/10 border border-orange-500/30 text-orange-300">
+              <Palette className="w-3.5 h-3.5 text-orange-400" />
+              Affinity &bull; Canva &bull; DaVinci Resolve
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/10 border border-violet-500/30 text-violet-300">
+              <Code2 className="w-3.5 h-3.5 text-violet-400" />
+              React &bull; Java &bull; Spring Boot
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 border border-sky-500/30 text-sky-300">
+              <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+              Claude &bull; ChatGPT
+            </span>
+          </motion.div>
 
           {/* CTAs */}
           <motion.div variants={itemVariants} className="flex flex-wrap gap-4 mb-10">
@@ -181,73 +199,118 @@ const Hero = () => {
           </motion.div>
         </motion.div>
 
-        {/* 3D Floating Identity Card Visual */}
+        {/* Split Design + Development Male Character Showcase */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, x: 50 }}
+          initial={{ opacity: 0, scale: 0.9, x: 40 }}
           animate={{ opacity: 1, scale: 1, x: 0 }}
-          transition={{ type: "spring", stiffness: 60, damping: 15, delay: 0.5 }}
-          className="lg:col-span-5 flex justify-center perspective-1000 w-full"
+          transition={{ type: "spring", stiffness: 60, damping: 15, delay: 0.4 }}
+          className="lg:col-span-6 flex justify-center perspective-1000 w-full"
         >
-          <ThreeDCard className="w-full max-w-[400px] overflow-hidden" maxTilt={20}>
-            {/* Developer ID Card Style */}
-            <div className="relative p-8 h-[460px] flex flex-col justify-between select-none">
-              {/* Decorative Tech Rings */}
-              <div className="absolute top-0 right-0 w-32 h-32 rounded-full border border-violet-500/10 -mr-10 -mt-10 pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-48 h-48 rounded-full border border-orange-500/15 -ml-20 -mb-20 pointer-events-none" />
-              
-              {/* Top Details */}
-              <div className="relative flex justify-between items-start">
-                <div className="space-y-1">
-                  <p className="text-glow-orange text-orange-500 text-xs font-bold uppercase tracking-widest font-heading">
-                    Developer Spec
-                  </p>
-                  <p className="text-[10px] text-slate-500 tracking-wider">
-                    SYS.ID: NITIN-2005
-                  </p>
-                </div>
-                <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-orange-500 to-violet-600 flex items-center justify-center font-bold text-white shadow-md">
-                  N
-                </div>
+          <ThreeDCard className="w-full max-w-[460px] overflow-hidden rounded-3xl" maxTilt={12}>
+            <div className="relative bg-[#030712] rounded-3xl overflow-hidden select-none">
+              {/* Top Dual-Mode Header */}
+              <div className="absolute top-3 left-3 right-3 z-20 flex items-center justify-between gap-2 pointer-events-auto">
+                <button
+                  type="button"
+                  onClick={() => setActiveHalf(activeHalf === "design" ? "both" : "design")}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider backdrop-blur-md border transition-all cursor-pointer ${
+                    activeHalf === "design"
+                      ? "bg-orange-500/25 border-orange-400 text-orange-200 shadow-lg shadow-orange-500/20"
+                      : "bg-slate-950/70 border-orange-500/30 text-orange-300 hover:border-orange-400"
+                  }`}
+                >
+                  <Palette className="w-3.5 h-3.5 text-orange-400" />
+                  <span>Design</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveHalf("both")}
+                  className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest backdrop-blur-md border transition-all cursor-pointer ${
+                    activeHalf === "both"
+                      ? "bg-white/10 border-white/25 text-white"
+                      : "bg-slate-950/70 border-slate-700 text-slate-400 hover:text-white"
+                  }`}
+                >
+                  50 / 50
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveHalf(activeHalf === "dev" ? "both" : "dev")}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider backdrop-blur-md border transition-all cursor-pointer ${
+                    activeHalf === "dev"
+                      ? "bg-violet-500/25 border-violet-400 text-violet-200 shadow-lg shadow-violet-500/20"
+                      : "bg-slate-950/70 border-violet-500/30 text-violet-300 hover:border-violet-400"
+                  }`}
+                >
+                  <span>Development</span>
+                  <Code2 className="w-3.5 h-3.5 text-violet-400" />
+                </button>
               </div>
 
-              {/* Center Portrait - Hologram Placeholder Visual */}
-              <div className="relative flex justify-center items-center py-6">
-                <div className="relative w-40 h-40 rounded-full border border-slate-700/60 p-2 flex items-center justify-center bg-slate-950/80 shadow-[inset_0_0_20px_rgba(139,92,246,0.15)] overflow-hidden group">
-                  <div className="absolute inset-0 bg-gradient-to-t from-violet-600/10 to-transparent pointer-events-none" />
-                  
-                  {/* Glowing Hologram rings */}
-                  <div className="absolute inset-2 rounded-full border border-dashed border-orange-500/20 animate-[spin_40s_linear_infinite]" />
-                  <div className="absolute inset-4 rounded-full border border-dashed border-violet-500/30 animate-[spin_20s_linear_infinite_reverse]" />
+              {/* Character Artwork Container */}
+              <div className="relative aspect-square w-full overflow-hidden">
+                <img
+                  src={splitCharacterImg}
+                  alt="Male creator split vertically: left half representing visual design and right half representing software development"
+                  className="w-full h-full object-cover transition-transform duration-500"
+                />
 
-                  {/* Initials Hologram */}
-                  <span className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-violet-500 text-glow-orange tracking-tighter select-none font-heading">
-                    NS
-                  </span>
+                {/* Interactive Left / Right Half Dimming & Hover Zones */}
+                <div
+                  onMouseEnter={() => setActiveHalf("design")}
+                  onMouseLeave={() => setActiveHalf("both")}
+                  className={`absolute inset-y-0 left-0 w-1/2 z-10 transition-all duration-300 ${
+                    activeHalf === "dev" ? "bg-slate-950/65 backdrop-blur-[1px]" : "bg-transparent"
+                  }`}
+                />
+                <div
+                  onMouseEnter={() => setActiveHalf("dev")}
+                  onMouseLeave={() => setActiveHalf("both")}
+                  className={`absolute inset-y-0 right-0 w-1/2 z-10 transition-all duration-300 ${
+                    activeHalf === "design" ? "bg-slate-950/65 backdrop-blur-[1px]" : "bg-transparent"
+                  }`}
+                />
 
-                  {/* Scan Line animation */}
-                  <div className="absolute top-0 left-0 w-full h-[2px] bg-orange-400 opacity-60 animate-[bounce_4s_infinite]" />
-                </div>
+                {/* Center Vertical Split Glow */}
+                <div className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-gradient-to-b from-transparent via-white/50 to-transparent z-10" />
+
+                {/* Bottom Gradient Fade */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#030712] via-[#030712]/80 to-transparent z-10" />
               </div>
 
-              {/* Bottom Details */}
-              <div className="space-y-4 pt-4 border-t border-slate-800/80 relative">
-                <div>
-                  <h3 className="text-xl font-bold text-white tracking-wide font-heading">
-                    {personalInfo.name}
-                  </h3>
-                  <p className="text-xs text-orange-400 font-semibold tracking-wide">
-                    {personalInfo.title}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 text-[10px]">
-                  <div className="bg-slate-950/60 p-2 rounded-lg border border-slate-800/60 flex flex-col justify-center">
-                    <span className="text-slate-500 font-semibold">LOC:</span>
-                    <span className="text-slate-300 font-medium">MH, India</span>
+              {/* Bottom Tool & Identity Bar */}
+              <div className="relative z-20 px-5 pb-5 pt-2 bg-[#030712]/90 border-t border-slate-800/70">
+                <div className="grid grid-cols-2 gap-3 text-left">
+                  <div
+                    className={`p-2.5 rounded-xl border transition-all duration-300 ${
+                      activeHalf === "dev"
+                        ? "bg-slate-950/40 border-slate-800/50 opacity-50"
+                        : "bg-orange-500/10 border-orange-500/25"
+                    }`}
+                  >
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-orange-400 mb-1">
+                      Creative Suite
+                    </p>
+                    <p className="text-xs text-slate-200 font-medium leading-snug">
+                      Affinity &bull; Canva &bull; DaVinci
+                    </p>
                   </div>
-                  <div className="bg-slate-950/60 p-2 rounded-lg border border-slate-800/60 flex flex-col justify-center">
-                    <span className="text-slate-500 font-semibold">STATUS:</span>
-                    <span className="text-emerald-400 font-bold animate-pulse">ACTIVE</span>
+
+                  <div
+                    className={`p-2.5 rounded-xl border transition-all duration-300 ${
+                      activeHalf === "design"
+                        ? "bg-slate-950/40 border-slate-800/50 opacity-50"
+                        : "bg-violet-500/10 border-violet-500/25"
+                    }`}
+                  >
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-violet-400 mb-1">
+                      Code &amp; AI Stack
+                    </p>
+                    <p className="text-xs text-slate-200 font-medium leading-snug">
+                      React &bull; Java &bull; Claude &bull; GPT
+                    </p>
                   </div>
                 </div>
               </div>
